@@ -453,13 +453,13 @@
         "x": 0,
         "y": 6,
         "w": 16,
-        "h": 9
+        "h": 11
       },
       "datasource": {
         "type": "prometheus",
         "uid": "Prometheus"
       },
-      "description": "Lifetime pageviews grouped by approximate country. OpenStreetMap uses no API key; built-in country outlines provide a same-origin fallback. Markers indicate country centroids, not individual locations.",
+      "description": "Dark local map. Marker size represents lifetime country pageviews at country centroids; no individual locations or external tile requests. Global land has no political boundaries.",
       "targets": [
         {
           "datasource": {
@@ -488,31 +488,34 @@
       },
       "options": {
         "view": {
-          "id": "zero",
-          "lat": 0,
+          "id": "coords",
+          "lat": 12,
           "lon": 0,
           "zoom": 1
         },
         "basemap": {
-          "type": "osm-standard",
-          "name": "OpenStreetMap",
-          "config": {},
+          "type": "xyz",
+          "name": "Local dark background",
+          "config": {
+            "url": "/public/maps/portfolio/dark-tile.svg?z={z}&x={x}&y={y}",
+            "attribution": "Land: Grafana bundled geography; India: DataMeet / Survey of India-derived (CC BY-SA 2.5 / ODbL)"
+          },
           "opacity": 1
         },
         "layers": [
           {
             "type": "geojson",
-            "name": "World boundaries (built-in)",
+            "name": "World land",
             "location": {
               "mode": "auto"
             },
             "config": {
-              "src": "public/maps/countries.geojson",
+              "src": "public/maps/portfolio/world-land.geojson",
               "style": {
                 "color": {
-                  "fixed": "#64748b"
+                  "fixed": "#354b50"
                 },
-                "opacity": 0.25,
+                "opacity": 0.9,
                 "size": {
                   "fixed": 1,
                   "min": 1,
@@ -538,18 +541,30 @@
             "config": {
               "style": {
                 "size": {
-                  "fixed": 12,
                   "field": "Value",
-                  "min": 8,
-                  "max": 26
+                  "fixed": 12,
+                  "min": 9,
+                  "max": 28
                 },
                 "color": {
-                  "fixed": "#56A64B"
+                  "fixed": "#51e3a3"
                 },
                 "opacity": 0.9,
                 "symbol": {
                   "fixed": "img/icons/marker/circle.svg",
                   "mode": "fixed"
+                },
+                "text": {
+                  "mode": "field",
+                  "field": "country",
+                  "fixed": ""
+                },
+                "textConfig": {
+                  "fontSize": 12,
+                  "offsetX": 0,
+                  "offsetY": -18,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
                 }
               },
               "showLegend": true
@@ -580,7 +595,7 @@
         "x": 16,
         "y": 6,
         "w": 8,
-        "h": 9
+        "h": 11
       },
       "datasource": {
         "type": "prometheus",
@@ -624,12 +639,274 @@
       }
     },
     {
+      "id": 25,
+      "title": "India · state / UT traffic",
+      "type": "geomap",
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 12,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "Prometheus"
+      },
+      "description": "Lifetime India-only pageviews grouped by state/UT. Markers represent approximate administrative anchors, not visitor city locations. National outline is Survey of India-derived (DataMeet, simplified); city counts remain in the ranking panel.",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "Prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (region) (portfolio_geo_pageviews_total{job=\"portfolio_website\",country=\"IN\",region!=\"Unknown\"}) > 0",
+          "legendFormat": "{{region}}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#56A64B"
+          },
+          "noValue": "No geographic data yet"
+        },
+        "overrides": []
+      },
+      "options": {
+        "view": {
+          "id": "coords",
+          "lat": 22.5,
+          "lon": 82.5,
+          "zoom": 3.8
+        },
+        "basemap": {
+          "type": "xyz",
+          "name": "Local dark background",
+          "config": {
+            "url": "/public/maps/portfolio/dark-tile.svg?z={z}&x={x}&y={y}",
+            "attribution": "Land: Grafana bundled geography; India: DataMeet / Survey of India-derived (CC BY-SA 2.5 / ODbL)"
+          },
+          "opacity": 1
+        },
+        "layers": [
+          {
+            "type": "geojson",
+            "name": "India outline",
+            "location": {
+              "mode": "auto"
+            },
+            "config": {
+              "src": "public/maps/portfolio/india-soi.geojson",
+              "style": {
+                "color": {
+                  "fixed": "#354b50"
+                },
+                "opacity": 0.95,
+                "size": {
+                  "fixed": 1,
+                  "min": 1,
+                  "max": 1
+                },
+                "symbol": {
+                  "mode": "fixed",
+                  "fixed": "img/icons/marker/circle.svg"
+                }
+              },
+              "rules": []
+            },
+            "tooltip": false
+          },
+          {
+            "type": "markers",
+            "name": "State / UT pageviews",
+            "location": {
+              "mode": "lookup",
+              "lookup": "region",
+              "gazetteer": "public/maps/portfolio/india-regions.json"
+            },
+            "config": {
+              "style": {
+                "size": {
+                  "field": "Value",
+                  "fixed": 12,
+                  "min": 9,
+                  "max": 28
+                },
+                "color": {
+                  "fixed": "#51e3a3"
+                },
+                "opacity": 0.9,
+                "symbol": {
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
+                },
+                "text": {
+                  "mode": "field",
+                  "field": "region",
+                  "fixed": ""
+                },
+                "textConfig": {
+                  "fontSize": 12,
+                  "offsetX": 0,
+                  "offsetY": -18,
+                  "textAlign": "center",
+                  "textBaseline": "middle"
+                }
+              },
+              "showLegend": true
+            },
+            "tooltip": true,
+            "filterData": {
+              "id": "byRefId",
+              "options": "A"
+            }
+          }
+        ],
+        "controls": {
+          "showZoom": true,
+          "showAttribution": true,
+          "mouseWheelZoom": true,
+          "showScale": true
+        },
+        "tooltip": {
+          "mode": "details"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "title": "Global traffic concentration · heatmap",
+      "type": "geomap",
+      "gridPos": {
+        "x": 12,
+        "y": 17,
+        "w": 12,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "Prometheus"
+      },
+      "description": "Relative country-level concentration weighted by lifetime pageviews at country centroids. Not a city-level or individual visitor density map.",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "Prometheus"
+          },
+          "editorMode": "code",
+          "expr": "sum by (country) (portfolio_geo_pageviews_total{job=\"portfolio_website\",country=~\"[A-Z]{2}\"}) > 0",
+          "legendFormat": "{{country}}",
+          "instant": true,
+          "range": false,
+          "refId": "A",
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "noValue": "No geographic data yet"
+        },
+        "overrides": []
+      },
+      "options": {
+        "view": {
+          "id": "coords",
+          "lat": 12,
+          "lon": 0,
+          "zoom": 1
+        },
+        "basemap": {
+          "type": "xyz",
+          "name": "Local dark background",
+          "config": {
+            "url": "/public/maps/portfolio/dark-tile.svg?z={z}&x={x}&y={y}",
+            "attribution": "Land: Grafana bundled geography; India: DataMeet / Survey of India-derived (CC BY-SA 2.5 / ODbL)"
+          },
+          "opacity": 1
+        },
+        "layers": [
+          {
+            "type": "geojson",
+            "name": "World land",
+            "location": {
+              "mode": "auto"
+            },
+            "config": {
+              "src": "public/maps/portfolio/world-land.geojson",
+              "style": {
+                "color": {
+                  "fixed": "#354b50"
+                },
+                "opacity": 0.9,
+                "size": {
+                  "fixed": 1,
+                  "min": 1,
+                  "max": 1
+                },
+                "symbol": {
+                  "mode": "fixed",
+                  "fixed": "img/icons/marker/circle.svg"
+                }
+              },
+              "rules": []
+            },
+            "tooltip": false
+          },
+          {
+            "type": "heatmap",
+            "name": "Country concentration",
+            "location": {
+              "mode": "lookup",
+              "lookup": "country",
+              "gazetteer": "public/gazetteer/countries.json"
+            },
+            "config": {
+              "weight": {
+                "field": "Value",
+                "fixed": 1,
+                "min": 0.25,
+                "max": 1
+              },
+              "radius": 23,
+              "blur": 29
+            },
+            "filterData": {
+              "id": "byRefId",
+              "options": "A"
+            },
+            "tooltip": false
+          }
+        ],
+        "controls": {
+          "showZoom": true,
+          "showAttribution": true,
+          "mouseWheelZoom": true,
+          "showScale": true
+        },
+        "tooltip": {
+          "mode": "details"
+        }
+      }
+    },
+    {
       "id": 23,
       "title": "Top 15 states / regions",
       "type": "bargauge",
       "gridPos": {
         "x": 0,
-        "y": 15,
+        "y": 29,
         "w": 12,
         "h": 8
       },
@@ -680,7 +957,7 @@
       "type": "bargauge",
       "gridPos": {
         "x": 12,
-        "y": 15,
+        "y": 29,
         "w": 12,
         "h": 8
       },
@@ -731,7 +1008,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 23
+        "y": 37
       },
       "id": 101,
       "title": "📈 Traffic Rate & Audience Demographics",
@@ -759,7 +1036,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 24
+        "y": 38
       },
       "id": 7,
       "options": {
@@ -816,7 +1093,7 @@
         "h": 8,
         "w": 6,
         "x": 12,
-        "y": 24
+        "y": 38
       },
       "id": 8,
       "options": {
@@ -879,7 +1156,7 @@
         "h": 8,
         "w": 6,
         "x": 18,
-        "y": 24
+        "y": 38
       },
       "id": 9,
       "options": {
@@ -923,7 +1200,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 32
+        "y": 46
       },
       "id": 102,
       "title": "🧭 Visitor Journey, Section Dwell Times & Scroll Depth",
@@ -947,7 +1224,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 33
+        "y": 47
       },
       "id": 10,
       "options": {
@@ -1013,7 +1290,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 33
+        "y": 47
       },
       "id": 11,
       "options": {
@@ -1062,7 +1339,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 33
+        "y": 47
       },
       "id": 12,
       "options": {
@@ -1099,7 +1376,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 41
+        "y": 55
       },
       "id": 103,
       "title": "🕹️ Interactive 3D Avatar & Model Telemetry",
@@ -1140,7 +1417,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 42
+        "y": 56
       },
       "id": 13,
       "options": {
@@ -1189,7 +1466,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 42
+        "y": 56
       },
       "id": 14,
       "options": {
@@ -1233,7 +1510,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 49
+        "y": 63
       },
       "id": 104,
       "title": "🎯 Conversions, CTA Clicks & Contact Form Funnel",
@@ -1257,7 +1534,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 50
+        "y": 64
       },
       "id": 15,
       "options": {
@@ -1319,7 +1596,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 50
+        "y": 64
       },
       "id": 16,
       "options": {
@@ -1356,7 +1633,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 57
+        "y": 71
       },
       "id": 105,
       "title": "⚡ Real User Monitoring (RUM) & Core Web Vitals",
@@ -1399,7 +1676,7 @@
         "h": 6,
         "w": 6,
         "x": 0,
-        "y": 58
+        "y": 72
       },
       "id": 17,
       "options": {
@@ -1468,7 +1745,7 @@
         "h": 6,
         "w": 6,
         "x": 6,
-        "y": 58
+        "y": 72
       },
       "id": 18,
       "options": {
@@ -1537,7 +1814,7 @@
         "h": 6,
         "w": 6,
         "x": 12,
-        "y": 58
+        "y": 72
       },
       "id": 19,
       "options": {
@@ -1606,7 +1883,7 @@
         "h": 6,
         "w": 6,
         "x": 18,
-        "y": 58
+        "y": 72
       },
       "id": 20,
       "options": {
@@ -1666,5 +1943,5 @@
   "timezone": "browser",
   "title": "Harshavardhan Kurtkoti — Portfolio Telemetry & RUM",
   "uid": "portfolio-analytics",
-  "version": 4
+  "version": 5
 }

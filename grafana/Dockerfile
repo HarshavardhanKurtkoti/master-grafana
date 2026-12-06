@@ -17,6 +17,8 @@ COPY provisioning /etc/grafana/provisioning
 # Ensure correct permissions for grafana user (UID 472)
 RUN chown -R 472:0 /etc/grafana /var/lib/grafana
 
+COPY map-assets /usr/share/grafana/public/maps/portfolio
+
 USER 472
 
 ENV PROMETHEUS_URL=http://prometheus:9090

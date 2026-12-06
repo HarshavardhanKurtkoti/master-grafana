@@ -229,3 +229,7 @@ Built for reliable observability. Open-source under standard project license.
 5. The world-map panel explicitly uses Grafana's OpenStreetMap basemap, not CARTO. It requires no API key. It is intended for low-volume dashboard usage; preserve attribution, caching, and the OpenStreetMap tile usage policy (https://operations.osmfoundation.org/policies/tiles/).
 
 This persists portfolio collector counters, bounded session state, aggregate geography and vital samples, not the Prometheus TSDB or Grafana's SQLite database. Historical metric samples for all projects require a separate remote-write storage backend; Grafana Cloud has a free metrics tier with limited series and retention. Grafana settings can separately be persisted with a dedicated PostgreSQL database via Grafana's GF_DATABASE_* settings; dashboards provisioned from Git already survive deployments. Do not point Prometheus's TSDB path at a PostgreSQL URL. Neon compute/storage limits still apply; keep this project within its free quota.
+
+### Portfolio geography views
+
+Three native Grafana panels show country markers, India state/UT anchors and country-level heat concentration. Local map assets are copied into both Docker images; no API key or external map tiles. See [asset provenance](grafana/map-assets/README.md). No change to collector state or Neon configuration.

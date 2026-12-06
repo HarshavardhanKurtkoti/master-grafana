@@ -1,0 +1,384 @@
+[
+  {
+    "keys": [
+      "AN",
+      "IN-AN",
+      "Andaman and Nicobar Islands",
+      "Andaman & Nicobar Islands"
+    ],
+    "name": "Andaman and Nicobar Islands",
+    "latitude": 11.67,
+    "longitude": 92.75
+  },
+  {
+    "keys": [
+      "AP",
+      "IN-AP",
+      "Andhra Pradesh"
+    ],
+    "name": "Andhra Pradesh",
+    "latitude": 16.57,
+    "longitude": 80.36
+  },
+  {
+    "keys": [
+      "AR",
+      "IN-AR",
+      "Arunachal Pradesh"
+    ],
+    "name": "Arunachal Pradesh",
+    "latitude": 27.08,
+    "longitude": 93.61
+  },
+  {
+    "keys": [
+      "AS",
+      "IN-AS",
+      "Assam"
+    ],
+    "name": "Assam",
+    "latitude": 26.14,
+    "longitude": 91.79
+  },
+  {
+    "keys": [
+      "BR",
+      "IN-BR",
+      "Bihar"
+    ],
+    "name": "Bihar",
+    "latitude": 25.61,
+    "longitude": 85.14
+  },
+  {
+    "keys": [
+      "CH",
+      "IN-CH",
+      "Chandigarh"
+    ],
+    "name": "Chandigarh",
+    "latitude": 30.74,
+    "longitude": 76.79
+  },
+  {
+    "keys": [
+      "CG",
+      "IN-CG",
+      "Chhattisgarh",
+      "CT",
+      "IN-CT"
+    ],
+    "name": "Chhattisgarh",
+    "latitude": 21.25,
+    "longitude": 81.63
+  },
+  {
+    "keys": [
+      "DL",
+      "IN-DL",
+      "Delhi",
+      "New Delhi",
+      "NCT of Delhi"
+    ],
+    "name": "Delhi",
+    "latitude": 28.61,
+    "longitude": 77.21
+  },
+  {
+    "keys": [
+      "DH",
+      "IN-DH",
+      "Dadra and Nagar Haveli and Daman and Diu",
+      "DN",
+      "DD",
+      "Dadra and Nagar Haveli",
+      "Daman and Diu",
+      "IN-DN",
+      "IN-DD"
+    ],
+    "name": "Dadra and Nagar Haveli and Daman and Diu",
+    "latitude": 20.41,
+    "longitude": 72.83
+  },
+  {
+    "keys": [
+      "GA",
+      "IN-GA",
+      "Goa"
+    ],
+    "name": "Goa",
+    "latitude": 15.49,
+    "longitude": 73.83
+  },
+  {
+    "keys": [
+      "GJ",
+      "IN-GJ",
+      "Gujarat"
+    ],
+    "name": "Gujarat",
+    "latitude": 23.22,
+    "longitude": 72.65
+  },
+  {
+    "keys": [
+      "HR",
+      "IN-HR",
+      "Haryana"
+    ],
+    "name": "Haryana",
+    "latitude": 29.0,
+    "longitude": 76.0
+  },
+  {
+    "keys": [
+      "HP",
+      "IN-HP",
+      "Himachal Pradesh"
+    ],
+    "name": "Himachal Pradesh",
+    "latitude": 31.1,
+    "longitude": 77.17
+  },
+  {
+    "keys": [
+      "JK",
+      "IN-JK",
+      "Jammu and Kashmir",
+      "Jammu & Kashmir"
+    ],
+    "name": "Jammu and Kashmir",
+    "latitude": 34.08,
+    "longitude": 74.8
+  },
+  {
+    "keys": [
+      "JH",
+      "IN-JH",
+      "Jharkhand"
+    ],
+    "name": "Jharkhand",
+    "latitude": 23.34,
+    "longitude": 85.31
+  },
+  {
+    "keys": [
+      "KA",
+      "IN-KA",
+      "Karnataka"
+    ],
+    "name": "Karnataka",
+    "latitude": 12.97,
+    "longitude": 77.59
+  },
+  {
+    "keys": [
+      "KL",
+      "IN-KL",
+      "Kerala"
+    ],
+    "name": "Kerala",
+    "latitude": 8.52,
+    "longitude": 76.94
+  },
+  {
+    "keys": [
+      "LA",
+      "IN-LA",
+      "Ladakh"
+    ],
+    "name": "Ladakh",
+    "latitude": 34.15,
+    "longitude": 77.58
+  },
+  {
+    "keys": [
+      "LD",
+      "IN-LD",
+      "Lakshadweep"
+    ],
+    "name": "Lakshadweep",
+    "latitude": 10.57,
+    "longitude": 72.64
+  },
+  {
+    "keys": [
+      "MP",
+      "IN-MP",
+      "Madhya Pradesh"
+    ],
+    "name": "Madhya Pradesh",
+    "latitude": 23.26,
+    "longitude": 77.41
+  },
+  {
+    "keys": [
+      "MH",
+      "IN-MH",
+      "Maharashtra"
+    ],
+    "name": "Maharashtra",
+    "latitude": 19.08,
+    "longitude": 72.88
+  },
+  {
+    "keys": [
+      "MN",
+      "IN-MN",
+      "Manipur"
+    ],
+    "name": "Manipur",
+    "latitude": 24.82,
+    "longitude": 93.95
+  },
+  {
+    "keys": [
+      "ML",
+      "IN-ML",
+      "Meghalaya"
+    ],
+    "name": "Meghalaya",
+    "latitude": 25.58,
+    "longitude": 91.89
+  },
+  {
+    "keys": [
+      "MZ",
+      "IN-MZ",
+      "Mizoram"
+    ],
+    "name": "Mizoram",
+    "latitude": 23.73,
+    "longitude": 92.72
+  },
+  {
+    "keys": [
+      "NL",
+      "IN-NL",
+      "Nagaland"
+    ],
+    "name": "Nagaland",
+    "latitude": 25.67,
+    "longitude": 94.11
+  },
+  {
+    "keys": [
+      "OD",
+      "IN-OD",
+      "Odisha",
+      "OR",
+      "Orissa",
+      "IN-OR"
+    ],
+    "name": "Odisha",
+    "latitude": 20.3,
+    "longitude": 85.82
+  },
+  {
+    "keys": [
+      "PY",
+      "IN-PY",
+      "Puducherry",
+      "Pondicherry"
+    ],
+    "name": "Puducherry",
+    "latitude": 11.94,
+    "longitude": 79.81
+  },
+  {
+    "keys": [
+      "PB",
+      "IN-PB",
+      "Punjab"
+    ],
+    "name": "Punjab",
+    "latitude": 31.63,
+    "longitude": 74.87
+  },
+  {
+    "keys": [
+      "RJ",
+      "IN-RJ",
+      "Rajasthan"
+    ],
+    "name": "Rajasthan",
+    "latitude": 26.91,
+    "longitude": 75.79
+  },
+  {
+    "keys": [
+      "SK",
+      "IN-SK",
+      "Sikkim"
+    ],
+    "name": "Sikkim",
+    "latitude": 27.33,
+    "longitude": 88.61
+  },
+  {
+    "keys": [
+      "TN",
+      "IN-TN",
+      "Tamil Nadu"
+    ],
+    "name": "Tamil Nadu",
+    "latitude": 13.08,
+    "longitude": 80.27
+  },
+  {
+    "keys": [
+      "TS",
+      "IN-TS",
+      "Telangana",
+      "TG",
+      "IN-TG"
+    ],
+    "name": "Telangana",
+    "latitude": 17.39,
+    "longitude": 78.49
+  },
+  {
+    "keys": [
+      "TR",
+      "IN-TR",
+      "Tripura"
+    ],
+    "name": "Tripura",
+    "latitude": 23.83,
+    "longitude": 91.28
+  },
+  {
+    "keys": [
+      "UP",
+      "IN-UP",
+      "Uttar Pradesh"
+    ],
+    "name": "Uttar Pradesh",
+    "latitude": 26.85,
+    "longitude": 80.95
+  },
+  {
+    "keys": [
+      "UK",
+      "IN-UK",
+      "Uttarakhand",
+      "UT",
+      "UA",
+      "IN-UT",
+      "IN-UA"
+    ],
+    "name": "Uttarakhand",
+    "latitude": 30.32,
+    "longitude": 78.03
+  },
+  {
+    "keys": [
+      "WB",
+      "IN-WB",
+      "West Bengal"
+    ],
+    "name": "West Bengal",
+    "latitude": 22.57,
+    "longitude": 88.36
+  }
+]
