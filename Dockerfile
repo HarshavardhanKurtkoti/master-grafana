@@ -37,6 +37,8 @@ ENV EMBEDDED_PROMETHEUS=1
 RUN mkdir -p /prometheus /var/lib/grafana /var/log/grafana && \
     chown -R 472:0 /prometheus /etc/prometheus /etc/grafana /var/lib/grafana /var/log/grafana
 
+COPY grafana/map-assets /usr/share/grafana/public/maps/portfolio
+
 USER 472
 
 # Default ports: 3000 (Grafana Web UI), 9090 (Prometheus API / UI)

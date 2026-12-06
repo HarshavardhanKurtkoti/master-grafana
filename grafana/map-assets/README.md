@@ -1,0 +1,5 @@
+# Portfolio map assets
+- india-soi.geojson: DataMeet India community, https://github.com/datameet/maps/blob/master/Country/india-soi.geojson ; Survey of India / Census 2011 derived. CC BY-SA 2.5 / ODbL per https://github.com/datameet/maps/blob/master/Country/README.md . Simplified for dashboard rendering and rounded to four decimals; not a survey-grade or current official publication.
+- world-land.geojson: dissolved land geometries from Grafana v11.5.2 bundled public/maps/countries.geojson (https://github.com/grafana/grafana/blob/v11.5.2/public/maps/countries.geojson); simplified and rounded, no political borders shown. Derived asset distributed under upstream Grafana AGPL-3.0 terms where applicable.
+- dark-tile.svg: original solid dark background; no external tile server.
+- india-regions.json: approximate state/UT administrative capital or representative city anchor coordinates, not individual locations; manually curated ISO region aliases. State-level counts are plotted at these anchors, not as city visits.
