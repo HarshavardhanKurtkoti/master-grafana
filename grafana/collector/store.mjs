@@ -1,3 +1,4 @@
+import { recordGeography, geographyMetrics } from './geography.mjs';
 /**
  * In-memory Prometheus telemetry store for the portfolio website.
  * Aggregates client-side Real User Monitoring (RUM), section dwell times,
@@ -27,6 +28,7 @@ function category(value, allowed) {
 export class TelemetryStore {
   constructor() {
     this.startTime = Date.now();
+    this.geography = new Map();
     this.pageviews = new Map(); // key -> count
     this.sessions = new Map(); // sessionId -> lastSeenTimestamp
     this.sectionViews = new Map(); // section -> count
@@ -45,7 +47,7 @@ export class TelemetryStore {
     this.httpRequests = new Map(); // endpoint:status -> count
   }
 
-  recordPageview({ path = '/', device = 'desktop', browser = 'other', referrer = 'direct' }) {
+  recordPageview({ path = '/', device = 'desktop', browser = 'other', referrer = 'direct', geography }) {
     const key = [
       path === '/' ? '/' : 'other',
       category(device, ['desktop', 'mobile', 'tablet']),
@@ -53,6 +55,7 @@ export class TelemetryStore {
       category(referrer, ['direct', 'internal', 'google', 'github', 'linkedin', 'twitter']),
     ].join('|');
     increment(this.pageviews, key);
+    recordGeography(this.geography, geography);
   }
 
   recordHeartbeat(sessionId) {
@@ -243,6 +246,7 @@ export class TelemetryStore {
       }
     }
 
+    lines.push(...geographyMetrics(this.geography));
     return lines.join('\n') + '\n';
   }
 }
