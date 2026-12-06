@@ -15,8 +15,9 @@ LABEL description="Unified Grafana and Prometheus monitoring stack for single-se
 USER root
 
 # Install curl for container health checks
-RUN apk add --no-cache curl nodejs nginx
+RUN apk add --no-cache curl nodejs npm nginx
 COPY grafana/collector /opt/portfolio
+RUN cd /opt/portfolio && npm ci --omit=dev --ignore-scripts
 
 # Copy Prometheus binaries from stage 1
 COPY --from=prometheus_source /bin/prometheus /bin/prometheus

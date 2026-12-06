@@ -43,7 +43,7 @@ flowchart LR
   - `prometheus-overview.json`: Core infrastructure and Prometheus system health.
   - `portfolio-analytics.json`: Full Real User Monitoring (RUM), visitor demographics, section dwell times, 3D model interactions, conversion funnel, and Core Web Vitals for [harshakurtkoti.in](https://harshakurtkoti.in).
 - **Portfolio event ingestion**: The portfolio API pushes validated events to `POST /portfolio-telemetry/events` on the Grafana host. Prometheus scrapes the collector every 15 seconds. The unified deployment scrapes loopback. Standalone Prometheus scrapes the production collector over HTTPS.
-- **Collector state**: A single collector writes counters, recent delivery IDs, bounded vital samples and recent sessions to `/var/lib/grafana/portfolio-events.json` before acknowledging a delivery. Compose persists this directory in its Grafana volume. On Render, attach a disk at that path's parent directory to retain counters across redeploys. Without a disk the lifetime total can reset.
+- **Collector state**: A single collector writes counters, recent delivery IDs, bounded vital samples and recent sessions to `/var/lib/grafana/portfolio-events.json` before acknowledging a delivery. Compose persists this directory in its Grafana volume. On Render, set `PORTFOLIO_DATABASE_URL` to a Neon PostgreSQL connection string to persist collector state across redeploys without a paid disk. Without a database or disk the lifetime total can reset.
 - **Relay authentication**: Configure `PORTFOLIO_COLLECTOR_TOKEN` only on the portfolio server. The collector compares its SHA-256 digest to `grafana/collector/relay-key.sha256`. To rotate, provision a new random 32-byte token encoded as 64 hex digits and deploy the corresponding digest. A test collector can override the digest with `COLLECTOR_TOKEN_SHA256`.
 - **Native Health Endpoints**:
   - Grafana: `GET /api/health` &rarr; returns `{"commit":"...","database":"ok","version":"..."}`
@@ -218,3 +218,14 @@ The GitHub Actions workflow (`.github/workflows/ci-cd.yml`) executes:
 ## License & Contributing
 
 Built for reliable observability. Open-source under standard project license.
+
+
+## Free-tier persistence and geographic maps
+
+1. Create a free Neon project and a dedicated database for this collector. Copy its PostgreSQL connection string (pooled connection supported).
+2. In the Render Grafana service, add the secret environment variable `PORTFOLIO_DATABASE_URL` with that value. Do not commit the URL. Deploy the new image after configuring it.
+3. The collector creates its state table, restores the latest committed snapshot at startup, and transactionally updates it on each accepted batch. A database failure rejects the delivery (503) rather than silently acknowledging an ephemeral update. TLS certificate verification is enabled. With no URL, local file persistence behaves as before.
+4. Verify a new pageview, note the lifetime count, then redeploy and verify the count remains. The first database initialization can import an existing local state file if available; Render cannot recover a file from an already destroyed instance. Export any still-accessible historical metrics before deploying.
+5. The world-map panel explicitly uses Grafana's OpenStreetMap basemap, not CARTO. It requires no API key. It is intended for low-volume dashboard usage; preserve attribution, caching, and the OpenStreetMap tile usage policy (https://operations.osmfoundation.org/policies/tiles/).
+
+This persists portfolio collector counters, bounded session state, aggregate geography and vital samples, not the Prometheus TSDB or Grafana's SQLite database. Historical metric samples for all projects require a separate remote-write storage backend; Grafana Cloud has a free metrics tier with limited series and retention. Grafana settings can separately be persisted with a dedicated PostgreSQL database via Grafana's GF_DATABASE_* settings; dashboards provisioned from Git already survive deployments. Do not point Prometheus's TSDB path at a PostgreSQL URL. Neon compute/storage limits still apply; keep this project within its free quota.

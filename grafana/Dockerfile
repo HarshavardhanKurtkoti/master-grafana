@@ -6,8 +6,9 @@ LABEL description="Custom Grafana Dashboard with auto-provisioned Prometheus dat
 USER root
 
 # Install curl for robust health checking
-RUN apk add --no-cache curl nodejs nginx
+RUN apk add --no-cache curl nodejs npm nginx
 COPY collector /opt/portfolio
+RUN cd /opt/portfolio && npm ci --omit=dev --ignore-scripts
 
 # Copy custom configuration and provisioning rules
 COPY grafana.ini /etc/grafana/grafana.ini
