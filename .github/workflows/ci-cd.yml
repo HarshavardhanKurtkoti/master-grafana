@@ -39,6 +39,9 @@ jobs:
           done
           echo "All dashboard JSON files are valid!"
 
+      - name: Test portfolio collector
+        run: node --test scripts/portfolio-geography.test.mjs
+
       - name: Validate Docker Compose Config
         run: |
           echo "Validating docker-compose.yml configuration..."

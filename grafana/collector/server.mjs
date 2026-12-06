@@ -3,6 +3,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { TelemetryStore } from './store.mjs';
 import { record } from './record.mjs';
+import { openPersistence } from './persistence.mjs';
 import { MnemoraTelemetryStore } from './mnemora-store.mjs';
 
 const stateFile = process.env.COLLECTOR_STATE_FILE || '/var/lib/grafana/portfolio-events.json';
@@ -30,23 +31,34 @@ function snapshot(store, receipts) {
 }
 
 let saved = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : null;
+const persistence = await openPersistence(process.env.PORTFOLIO_DATABASE_URL, saved || snapshot(restore(null), []));
+if (persistence) saved = await persistence.read();
 let current = restore(saved);
 
 // Serialize each small batch completely before yielding to another request. Publishing
 // after the atomic rename keeps a failed disk write from advancing visible counters.
-function commit(id, events) {
+function nextState(previous, id, events) {
   const now = Date.now();
-  const receipts = (saved?.receipts || []).filter(([, seen]) => seen > now - 120_000);
-  if (receipts.some(([previous]) => previous === id)) return;
-  const next = restore(saved);
+  const receipts = (previous?.receipts || []).filter(([, seen]) => seen > now - 120_000);
+  if (receipts.some(([prior]) => prior === id)) return previous;
+  const next = restore(previous);
   next.getActiveVisitors();
   for (const event of events) record(next, event);
   receipts.push([id, now]);
-  const state = snapshot(next, receipts);
+  return snapshot(next, receipts);
+}
+
+async function commit(id, events) {
+  if (persistence) {
+    saved = await persistence.update(previous => nextState(previous, id, events));
+    current = restore(saved);
+    return;
+  }
+  const state = nextState(saved, id, events);
   writeFileSync(stateFile + '.tmp', JSON.stringify(state), { mode: 0o600 });
   renameSync(stateFile + '.tmp', stateFile);
   saved = state;
-  current = next;
+  current = restore(state);
 }
 
 createServer(async (req, res) => {
@@ -116,7 +128,7 @@ createServer(async (req, res) => {
     return res.writeHead(400).end();
   }
   try {
-    if (events.length) commit(id, events);
+    if (events.length) await commit(id, events);
     res.writeHead(204).end();
   } catch (error) {
     console.error('Portfolio event commit failed', error.code || error.name);

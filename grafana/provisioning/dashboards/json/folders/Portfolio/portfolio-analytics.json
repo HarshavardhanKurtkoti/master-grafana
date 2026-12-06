@@ -459,7 +459,7 @@
         "type": "prometheus",
         "uid": "Prometheus"
       },
-      "description": "Lifetime pageviews with geography; country centroids, not individual visitor locations.",
+      "description": "Lifetime pageviews with geography; country centroids, not individual visitor locations. OpenStreetMap basemap uses no API key; country centroids, not precise locations.",
       "targets": [
         {
           "datasource": {
@@ -494,8 +494,8 @@
           "zoom": 1.4
         },
         "basemap": {
-          "type": "default",
-          "name": "Basemap",
+          "type": "standard",
+          "name": "OpenStreetMap",
           "config": {}
         },
         "layers": [
