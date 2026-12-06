@@ -459,7 +459,7 @@
         "type": "prometheus",
         "uid": "Prometheus"
       },
-      "description": "Lifetime pageviews with geography; country centroids, not individual visitor locations. OpenStreetMap basemap uses no API key; country centroids, not precise locations.",
+      "description": "Lifetime pageviews grouped by approximate country. OpenStreetMap uses no API key; built-in country outlines provide a same-origin fallback. Markers indicate country centroids, not individual locations.",
       "targets": [
         {
           "datasource": {
@@ -467,7 +467,7 @@
             "uid": "Prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (country) (portfolio_geo_pageviews_total{job=\"portfolio_website\"})",
+          "expr": "sum by (country) (portfolio_geo_pageviews_total{job=\"portfolio_website\",country=~\"[A-Z]{2}\"}) > 0",
           "legendFormat": "{{country}}",
           "instant": true,
           "range": false,
@@ -489,16 +489,44 @@
       "options": {
         "view": {
           "id": "zero",
-          "lat": 15,
+          "lat": 0,
           "lon": 0,
-          "zoom": 1.4
+          "zoom": 1
         },
         "basemap": {
-          "type": "standard",
+          "type": "osm-standard",
           "name": "OpenStreetMap",
-          "config": {}
+          "config": {},
+          "opacity": 1
         },
         "layers": [
+          {
+            "type": "geojson",
+            "name": "World boundaries (built-in)",
+            "location": {
+              "mode": "auto"
+            },
+            "config": {
+              "src": "public/maps/countries.geojson",
+              "style": {
+                "color": {
+                  "fixed": "#64748b"
+                },
+                "opacity": 0.25,
+                "size": {
+                  "fixed": 1,
+                  "min": 1,
+                  "max": 1
+                },
+                "symbol": {
+                  "mode": "fixed",
+                  "fixed": "img/icons/marker/circle.svg"
+                }
+              },
+              "rules": []
+            },
+            "tooltip": false
+          },
           {
             "type": "markers",
             "name": "Country activity",
@@ -510,25 +538,37 @@
             "config": {
               "style": {
                 "size": {
+                  "fixed": 12,
                   "field": "Value",
-                  "min": 5,
-                  "max": 25
+                  "min": 8,
+                  "max": 26
                 },
                 "color": {
-                  "fixed": "green"
+                  "fixed": "#56A64B"
                 },
-                "opacity": 0.65,
+                "opacity": 0.9,
                 "symbol": {
-                  "fixed": "img/icons/marker/circle.svg"
+                  "fixed": "img/icons/marker/circle.svg",
+                  "mode": "fixed"
                 }
-              }
+              },
+              "showLegend": true
             },
-            "tooltip": true
+            "tooltip": true,
+            "filterData": {
+              "id": "byRefId",
+              "options": "A"
+            }
           }
         ],
         "controls": {
           "showZoom": true,
-          "showAttribution": true
+          "showAttribution": true,
+          "mouseWheelZoom": true,
+          "showScale": true
+        },
+        "tooltip": {
+          "mode": "details"
         }
       }
     },
@@ -1626,5 +1666,5 @@
   "timezone": "browser",
   "title": "Harshavardhan Kurtkoti — Portfolio Telemetry & RUM",
   "uid": "portfolio-analytics",
-  "version": 3
+  "version": 4
 }
